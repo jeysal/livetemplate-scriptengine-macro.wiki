@@ -1,0 +1,5 @@
+Welcome to the https://github.com/jeysal/livetemplate-scriptengine-macro[livetemplate-scriptengine-macro] wiki!
+
+Here you will find comprehensive documentation on how to write scripts for your IntelliJ IDEA live templates.
+
+Use the sidebar to find what you are looking for!
