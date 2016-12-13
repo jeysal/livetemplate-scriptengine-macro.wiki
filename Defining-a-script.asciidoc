@@ -1,0 +1,23 @@
+= Inline script
+
+TODO
+
+= Script from a file
+
+TODO
+
+= Languages
+
+TODO
+
+== JavaScript / ECMAScript
+
+TODO
+
+== Groovy
+
+TODO
+
+== Clojure
+
+TODO
