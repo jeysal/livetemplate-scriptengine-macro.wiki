@@ -1,0 +1,6 @@
+= Content
+
+*https://github.com/jeysal/livetemplate-scriptengine-macro/wiki[Home]* +
+*https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Defining-a-script[Defining a script]* +
+*https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Using-return-values[Using return values]* +
+*https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Advanced-Topics[Advanced Topics]* +
