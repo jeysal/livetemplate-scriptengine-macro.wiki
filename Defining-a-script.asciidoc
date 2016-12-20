@@ -64,6 +64,17 @@ The following table provides an overview of the available engines as of IntelliJ
 |http://docs.groovy-lang.org/latest/html/api/groovy/util/GroovyScriptEngine.html[GroovyScriptEngine]
 |===
 
+== Language peculiarities
+
+=== JavaScript / ECMAScript
+
+If you want to write more than a one-liner in JavaScript, you will have to wrap your code in an https://en.wikipedia.org/wiki/Immediately-invoked_function_expression[Immediately invoked function expression (IIFE)].
+
+Example:
+```
+script("js:(function() {var a = 1; var b = 2; return a + b;})()")
+```
+
 = Passing arguments
 
 Following the script specification parameter, any number of additional arguments can be passed to the script.
