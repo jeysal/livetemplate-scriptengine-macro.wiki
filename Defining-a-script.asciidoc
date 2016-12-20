@@ -49,16 +49,18 @@ available within the IntelliJ IDEA instance can be used with the script macro.
 
 The following table provides an overview of the available engines as of IntelliJ IDEA 2016.3.1:
 
-[cols="3*a"]
+[cols="*a"]
 |===
-|Names |Mime Types |ScriptEngine
+|Names |Mime Types |File extensions |ScriptEngine
 
 |nashorn, Nashorn, js, JS, JavaScript, javascript, ECMAScript, ecmascript
 |application/javascript, application/ecmascript, text/javascript, text/ecmascript
+|js
 |https://docs.oracle.com/javase/8/docs/jdk/api/nashorn/jdk/nashorn/api/scripting/NashornScriptEngine.html[NashornScriptEngine]
 
 |groovy, Groovy
 |application/x-groovy
+|groovy
 |http://docs.groovy-lang.org/latest/html/api/groovy/util/GroovyScriptEngine.html[GroovyScriptEngine]
 |===
 
