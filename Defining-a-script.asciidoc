@@ -66,4 +66,12 @@ The following table provides an overview of the available engines as of IntelliJ
 
 = Passing arguments
 
-TODO
+Following the script specification parameter, any number of additional arguments can be passed to the script.
+A https://docs.oracle.com/javase/8/docs/api/java/util/List.html[List] of those arguments
+will be available to the script as `_args`.
+
+Example: `script("groovy:_args[1]", "arg0", "arg1")` prints `arg1`
+
+Other macros provided by IntelliJ or other plugins can be used to dynamically pass arguments to the script.
+
+Example: `script("groovy: _args.join(',')", currentPackage(), className(), methodName())` prints the current package, class and method separated by commas.
