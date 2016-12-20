@@ -44,19 +44,23 @@ script("application/x-groovy:/tmp/script.js")
 
 = Languages
 
-TODO
+All languages that have a https://docs.oracle.com/javase/8/docs/api/javax/script/ScriptEngine.html[ScriptEngine]
+available within the IntelliJ IDEA instance can be used with the script macro.
 
-== JavaScript / ECMAScript
+The following table provides an overview of the available engines as of IntelliJ IDEA 2016.3.1:
 
-TODO
+[cols="3*a"]
+|===
+|Names |Mime Types |ScriptEngine
 
-== Groovy
+|nashorn, Nashorn, js, JS, JavaScript, javascript, ECMAScript, ecmascript
+|application/javascript, application/ecmascript, text/javascript, text/ecmascript
+|https://docs.oracle.com/javase/8/docs/jdk/api/nashorn/jdk/nashorn/api/scripting/NashornScriptEngine.html[NashornScriptEngine]
 
-TODO
-
-== Clojure
-
-TODO
+|groovy, Groovy
+|application/x-groovy
+|http://docs.groovy-lang.org/latest/html/api/groovy/util/GroovyScriptEngine.html[GroovyScriptEngine]
+|===
 
 = Passing arguments
 
