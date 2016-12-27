@@ -58,8 +58,29 @@ The following collection-ish types are supported:
 
 = Using System.out
 
-TODO
+If you want to print the text to be inserted instead of returning a string, you can simply print as normal and then return `_out` at the end.
+
+== Example (Groovy)
+
+```groovy
+print 'ab'
+println 'c'
+print 'xyz'
+return _out
+/*
+Result:
+abc
+xyz
+*/
+```
+
+== How does it work?
+
+The script gets its own https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html[StringWriter] bound to `_out` and the standard output `System.out`.
+The StringWriter buffers everything written to it and when it is converted as the script's result as per <<"Normal" objects>>, its https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html#toString--[toString()] returns the buffered text.
 
 = Tips
 
-TODO
+* You can check the "Skip if defined" option in the "Edit template variables" dialog to skip the single-element completion popup. +
+If you return a collection of size greater than 1 from your script, the popup will still be shown.
+* Also consider the template options available below the "Edit variables" button.
