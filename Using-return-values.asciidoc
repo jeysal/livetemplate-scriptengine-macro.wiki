@@ -54,6 +54,7 @@ The following collection-ish types are supported:
 ['a', new StringReader('b')] // Recursive conversion => a, b
 ['a', ['b', 'c']] // Flattening => a, b, c
 ['a', [abc: ['b', 'c'].stream(), xyz: new StringReader("d")]] // Recursive flattening and conversion => a, b, c, d
+[] // Empty collection => null
 ```
 
 = Using System.out
