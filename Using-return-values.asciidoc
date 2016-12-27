@@ -1,23 +1,65 @@
 = Return types
 
-TODO
+You can return various types of values from your script, and the result will be intelligently converted for substitution / completion.
 
-== Collections
+== "Normal" objects
 
-TODO
+Often, simply calculating some text to be inserted is all a script needs to do.
+Therefore, "normal" objects that have no special handling, such as
+https://docs.oracle.com/javase/8/docs/api/java/lang/String.html[Strings] and
+https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html[Integers]
+will be https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--[toStringed] and inserted in the place of the template variable.
+
+=== Examples (Groovy)
+
+```groovy
+'asdf' // => asdf
+-65.43e21 // => -6.543E+22
+java.time.LocalDate.now() // => 2016-12-15
+new Observable() // No useful toString() => Observable@1234abcd
+null // null-safe => null
+```
 
 == I/O
 
-TODO
+https://docs.oracle.com/javase/8/docs/api/java/io/Reader.html[Readers] and
+https://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html[InputStreams] will be fully read using the default charset to insert their text.
 
-== Runnables
+=== Examples (Groovy)
 
-TODO
+```groovy
+new StringReader('asdf') // => asdf
+new ByteArrayInputStream([0x61, 0x73, 0x64, 0x66] as byte[]) // UTF-8 => asdf
+```
 
-== Everything else
+== Collections
 
-TODO
+Returning a collection (or similar type, see below) triggers a completion popup offering all its values. +
+Each value is itself converted according as described on this page. +
+Nested collections are flattened. +
+
+The following collection-ish types are supported:
+
+* https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html[Iterables]
+* https://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html[Iterators]
+* https://docs.oracle.com/javase/8/docs/api/java/util/Spliterator.html[Spliterators]
+* https://docs.oracle.com/javase/8/docs/api/java/util/stream/BaseStream.html[BaseStreams]
+* https://docs.oracle.com/javase/8/docs/api/java/util/Map.html[Maps] (using their values only)
+
+=== Examples (Groovy)
+
+```groovy
+['a', 4] // Simple example => a, 4
+[a: 'b', c: 'd'] // Map values => b, d
+['a', new StringReader('b')] // Recursive conversion => a, b
+['a', ['b', 'c']] // Flattening => a, b, c
+['a', [abc: ['b', 'c'].stream(), xyz: new StringReader("d")]] // Recursive flattening and conversion => a, b, c, d
+```
 
 = Using System.out
+
+TODO
+
+= Tips
 
 TODO
