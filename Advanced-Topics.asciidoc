@@ -1,6 +1,19 @@
 = Result vs LookupElements
 
-TODO
+IntelliJ will evaluate the template multiple times, once to determine the completion suggestions (LookupElements) and (for some reason) four times to determine the Result to insert into the editor.
+
+If you want to control the inserted text and the suggestions separately, you can use the `_goal` variable that will either be `"RESULT"` or `"LOOKUP_ELEMENTS"` to find out what the current evaluation is for. +
+However, most of the time this will just make using the template clunkier, especially because pressing enter will still insert the first completion option.
+
+If your script performs expensive operations, you may be able to improve performance by skipping Result calculation. Example (Groovy):
+
+```groovy
+if (_goal == 'LOOKUP_ELEMENTS') {
+    return java.util.stream.LongStream.range(0, 999999999).sum() // Expensive operation
+} else {
+    return ''
+}
+```
 
 = Using the Editor
 
