@@ -42,6 +42,17 @@ A https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html[Sup
 { -> 'asdf' } as java.util.function.Supplier // => asdf
 ```
 
+== Optionals
+
+An https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html[Optional] will be unwrapped to get its value.
+
+=== Examples (Groovy)
+
+```groovy
+Optional.of('asdf') // => asdf
+Optional.empty() // => empty
+```
+
 == Collections
 
 Returning a collection (or similar type, see below) triggers a completion popup offering all its values. +
