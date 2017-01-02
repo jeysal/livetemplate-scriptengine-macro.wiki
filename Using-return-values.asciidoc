@@ -32,6 +32,16 @@ new StringReader('asdf') // => asdf
 new ByteArrayInputStream([0x61, 0x73, 0x64, 0x66] as byte[]) // UTF-8 => asdf
 ```
 
+== Functions
+
+A https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html[Supplier] will be queried for a return value using https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html#get--[Supplier.get()].
+
+=== Example (Groovy)
+
+```groovy
+{ -> 'asdf' } as java.util.function.Supplier // => asdf
+```
+
 == Collections
 
 Returning a collection (or similar type, see below) triggers a completion popup offering all its values. +
