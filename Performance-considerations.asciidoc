@@ -1,10 +1,11 @@
-= LookupElements-only execution
-
 For each template insertion, IntelliJ will evaluate the macro multiple times,
 once to determine the completion suggestions (LookupElements)
-and (for some reason) four times to determine the Result to insert into the editor.
+and (for some reason) four times to determine the Result to insert into the editor. +
+This can lead to long execution times, especially for complex scripts.
 
-If your script performs expensive operations, you may want to skip Result calculation and only generate LookupElements.
+= LookupElements-only execution
+
+If you are fine with inserting nothing into the editor right away, but instead hitting the Return/Enter key to insert a completion option, you may want to skip Result calculation and only generate LookupElements.
 This can be accomplished using the `_goal` variable that will either be `"RESULT"` or `"LOOKUP_ELEMENTS"`
 to find out what the current evaluation is for.
 
