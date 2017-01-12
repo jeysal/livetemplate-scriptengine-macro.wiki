@@ -3,6 +3,8 @@ once to determine the completion suggestions (LookupElements)
 and (for some reason) four times to determine the Result to insert into the editor. +
 This can lead to long execution times, especially for complex scripts.
 
+Multiple ways of dealing with this issue are highlighted below.
+
 = LookupElements-only execution
 
 If you are fine with inserting nothing into the editor right away, but instead hitting the Return/Enter key to insert a completion option, you may want to skip Result calculation and only generate LookupElements.
@@ -18,3 +20,48 @@ if (_goal == 'LOOKUP_ELEMENTS') {
     ''
 }
 ```
+
+= Caching
+
+To avoid performing the same calculation multiple times
+during the same template insertion or across similar template insertions,
+it may prove useful to cache the return values of your script executions.
+
+The plugin offers a caching mechanism to your scripts, accessible using the `_cache` variable.
+By default, no caching is performed, since no assumptions on your script's behavior can me made.
+
+== Cache auto-loading
+
+By calling `_cache.store(Object)` from your script, further macro evaluations (within the next 10 minutes)
+will load the stored object instead of running your script - including the ScriptEngine overhead - again,
+given that the following parameters are the same:
+
+* Your script's effective language
+* Your script's source code
+* The https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Defining-a-script#passing-arguments[`_args`] passed to your script
+* The <<Result vs LookupElements, `_goal`>> of the evaluation
+* The editor window the template is inserted into
+
+The `_goal` being among these parameters means that your script will still be executed at least twice
+(once for each goal). +
+The `store` call returns the object you passed to it, so it can be used fluently in a return statement.
+
+Example (Groovy):
+
+```groovy
+return _cache.store(_args.join('+'))
+```
+
+If your script is https://en.wikipedia.org/wiki/Pure_function[impure] because it has side effects
+or depends on parameters on top of those mentioned above (such as files, network data or the current date),
+skipping script execution by using caching may not be a good idea. +
+In the following example, the second template insertion would result in different values,
+but because caching is used, the same result will be displayed again:
+
+```groovy
+return _cache.store(System.nanoTime())
+```
+
+== Cache with metadata
+
+TODO
