@@ -1,19 +1,11 @@
 = Result vs LookupElements
 
-IntelliJ will evaluate the template multiple times, once to determine the completion suggestions (LookupElements) and (for some reason) four times to determine the Result to insert into the editor.
+The `_goal` variable (as explained https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Performance-considerations#lookupelements-only-execution[here])
+can be used to control the inserted text (Result) and the completion suggestions (LookupElements) separately,
+inserting something into the editor but showing something completely distinct in the completion popup.
 
-If you want to control the inserted text and the suggestions separately, you can use the `_goal` variable that will either be `"RESULT"` or `"LOOKUP_ELEMENTS"` to find out what the current evaluation is for. +
-However, most of the time this will just make using the template clunkier, especially because pressing enter will still insert the first completion option.
-
-If your script performs expensive operations, you may be able to improve performance by skipping Result calculation. Example (Groovy):
-
-```groovy
-if (_goal == 'LOOKUP_ELEMENTS') {
-    return java.util.stream.LongStream.range(0, 999999999).sum() // Expensive operation
-} else {
-    return ''
-}
-```
+However, most of the time this will just make using the template clunkier,
+especially because pressing enter will still insert the first completion option.
 
 = Using the Editor
 
