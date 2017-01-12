@@ -1,6 +1,7 @@
 = Return types
 
-You can return various types of values from your script, and the result will be intelligently converted for substitution / completion.
+You can return various types of values from your script,
+and the result will be intelligently converted for substitution / completion.
 
 == "Normal" objects
 
@@ -8,7 +9,8 @@ Often, simply calculating some text to be inserted is all a script needs to do.
 Therefore, "normal" objects that have no special handling, such as
 https://docs.oracle.com/javase/8/docs/api/java/lang/String.html[Strings] and
 https://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html[Integers]
-will be https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--[toStringed] and inserted in the place of the template variable.
+will be https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--[toStringed]
+and inserted in the place of the template variable.
 
 === Examples (Groovy)
 
@@ -23,7 +25,8 @@ null // null-safe => null
 == I/O
 
 https://docs.oracle.com/javase/8/docs/api/java/io/Reader.html[Readers] and
-https://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html[InputStreams] will be fully read using the default charset to insert their text.
+https://docs.oracle.com/javase/8/docs/api/java/io/InputStream.html[InputStreams]
+will be fully read using the default charset to insert their text.
 
 === Examples (Groovy)
 
@@ -34,7 +37,9 @@ new ByteArrayInputStream([0x61, 0x73, 0x64, 0x66] as byte[]) // UTF-8 => asdf
 
 == Functions
 
-A https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html[Supplier] will be queried for a return value using https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html#get--[Supplier.get()].
+A https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html[Supplier]
+will be queried for a return value using
+https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html#get--[Supplier.get()].
 
 === Example (Groovy)
 
@@ -80,7 +85,8 @@ The following collection-ish types are supported:
 
 = Using System.out
 
-If you want to print the text to be inserted instead of returning a string, you can simply print as normal and then return `_out` at the end.
+If you want to print the text to be inserted instead of returning a string,
+you can simply print as normal and then return `_out` at the end.
 
 == Example (Groovy)
 
@@ -98,11 +104,15 @@ xyz
 
 == How does it work?
 
-The script gets its own https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html[StringWriter] bound to `_out` and the standard output `System.out`.
-The StringWriter buffers everything written to it and when it is converted as the script's result as per <<"Normal" objects>>, its https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html#toString--[toString()] returns the buffered text.
+The script gets its own https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html[StringWriter]
+bound to `_out` and the standard output `System.out`.
+The StringWriter buffers everything written to it and when it is converted as the script's result as per
+<<"Normal" objects>>, its https://docs.oracle.com/javase/8/docs/api/java/io/StringWriter.html#toString--[toString()]
+returns the buffered text.
 
 = Tips
 
-* You can check the "Skip if defined" option in the "Edit template variables" dialog to skip the single-element completion popup. +
+* You can check the "Skip if defined" option in the "Edit template variables" dialog
+to skip the single-element completion popup. +
 If you return a collection of size greater than 1 from your script, the popup will still be shown.
 * Also consider the template options available below the "Edit variables" button.

@@ -6,7 +6,8 @@ and (for some reason) four times to determine the Result to insert into the edit
 
 If your script performs expensive operations, you may want to skip Result calculation and only generate LookupElements.
 This can be accomplished using the `_goal` variable that will either be `"RESULT"` or `"LOOKUP_ELEMENTS"`
-to find out what the current evaluation is for. +
+to find out what the current evaluation is for.
+
 Example (Groovy):
 
 ```groovy

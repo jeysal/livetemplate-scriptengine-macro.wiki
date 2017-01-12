@@ -9,15 +9,22 @@ especially because pressing enter will still insert the first completion option.
 
 = Using the Editor
 
-IntelliJ IDEA's https://github.com/JetBrains/intellij-community/blob/master/platform/platform-impl/src/com/intellij/openapi/editor/impl/EditorImpl.java[EditorImpl] object will be exposed to the script as `_editor`. This allows you to perform pretty much any action on the editor contents, including the parts outside of the template's scope and more...
+IntelliJ IDEA's https://github.com/JetBrains/intellij-community/blob/master/platform/platform-impl/src/com/intellij/openapi/editor/impl/EditorImpl.java[EditorImpl]
+object will be exposed to the script as `_editor`.
+This allows you to perform pretty much any action on the editor contents,
+including the parts outside of the template's scope and more...
 
 == Examples (Groovy)
+
 Move the caret to the start of the file:
+
 ```groovy
 _editor.caretModel.moveToOffset 0
 ''
 ```
+
 Color the editor's background orange:
+
 ```groovy
 _editor.backgroundColor = java.awt.Color.ORANGE
 ''
