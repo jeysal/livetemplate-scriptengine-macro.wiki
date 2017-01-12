@@ -7,6 +7,18 @@ inserting something into the editor but showing something completely distinct in
 However, most of the time this will just make using the template clunkier,
 especially because pressing enter will still insert the first completion option.
 
+== Example (Groovy)
+
+Insert `default` into the editor, but offer `alt1` and `alt2` in the completion popup:
+
+```groovy
+if (_goal == 'RESULT') {
+    return 'default'
+} else {
+    return ['alt1', 'alt2']
+}
+```
+
 = Using the Editor
 
 IntelliJ IDEA's https://github.com/JetBrains/intellij-community/blob/master/platform/platform-impl/src/com/intellij/openapi/editor/impl/EditorImpl.java[EditorImpl]
