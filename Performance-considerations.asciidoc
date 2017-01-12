@@ -12,8 +12,8 @@ Example (Groovy):
 
 ```groovy
 if (_goal == 'LOOKUP_ELEMENTS') {
-    return java.util.stream.LongStream.range(0, 999999999).sum() // Expensive operation
+    java.util.stream.LongStream.range(0, 999999999).sum() // Expensive operation
 } else {
-    return ''
+    ''
 }
 ```
