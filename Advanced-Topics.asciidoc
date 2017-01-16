@@ -41,3 +41,20 @@ Color the editor's background orange:
 _editor.backgroundColor = java.awt.Color.ORANGE
 ''
 ```
+
+= "Stateful" scripts
+
+The caching functionality (as explained https://github.com/jeysal/livetemplate-scriptengine-macro/wiki/Performance-considerations#caching[here])
+can be "abused" for easily writing "stateful" scripts without using external resources such as temp files.
+The following example will initially offer `1` in the completion popup,
+increasing the number shown by 1 every time the live template is used:
+
+```groovy
+_goal == 'LOOKUP_ELEMENTS' ?
+        _cache.store(_cache.load('meta').orElse(0) + 1, 'meta') :
+        ''
+```
+
+However, if you need to store data for longer than the cache expiry allows you to,
+or you require persistence across IDE restarts,
+you will still need to access the file system or other external resources from your script.
