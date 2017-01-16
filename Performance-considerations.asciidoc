@@ -64,4 +64,29 @@ return _cache.store(System.nanoTime())
 
 == Cache with metadata
 
-TODO
+You can pass any arbitrary number of parameters to `_cache.store(Object...)`.
+If you pass more than one, further parameters are considered metadata and the cached object will not be auto-loaded.
+
+Instead, you can retrieve it later by calling `cache.load(Object...)` with the same metadata in the same order,
+given that the following parameters are also the same:
+
+* Your script's effective language
+* Your script's source code
+
+The `load` call will return an https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html[Optional]
+containing your cached value, or an empty Optional if you did not store a value with the same metadata previously.
+
+You can use this sort of caching for example if your expensive calculation is pure with regard to other factors
+that only the script knows.
+In the following example, this repo's README will be downloaded from Github,
+but only if the master branch hasn't changed since the last time this was done
+(although the performance benefit of caching in this example is debatable):
+
+```groovy
+final contentUrl = ('https://raw.githubusercontent.com/jeysal/' +
+        'livetemplate-scriptengine-macro/master/README.md').toURL()
+final metadata = ('https://api.github.com/repos/jeysal/' +
+        'livetemplate-scriptengine-macro/git/refs/heads/master').toURL().text
+
+return _cache.load(metadata).orElseGet { _cache.store(contentUrl.text, metadata) }
+```
